@@ -63,12 +63,13 @@ sys.exit(0) if digest==expected else (print(f'SHA256 mismatch: {digest}'),sys.ex
 ENV DERMAMAP_ENV=production \
     DERMAMAP_ENABLE_IMAGE_ANALYSIS=true \
     DERMAMAP_WEB_ROOT=/srv/dermamap/web \
-    DERMAMAP_FACE_DETECTOR_PATH=/srv/dermamap/models/face_detection_yunet_2023mar.onnx
+    DERMAMAP_FACE_DETECTOR_PATH=/srv/dermamap/models/face_detection_yunet_2023mar.onnx \
+    PORT=8080
 
 USER dermamap
-EXPOSE 8000
+EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=25s \
-    CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health').read()"
+    CMD python -c "import urllib.request,os;urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\",8080)}/health').read()"
 
-CMD ["uvicorn", "dermamap_acnefusion.api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD uvicorn dermamap_acnefusion.api:app --host 0.0.0.0 --port $PORT
