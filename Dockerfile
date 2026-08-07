@@ -50,9 +50,10 @@ COPY --from=web /build/dist ./web
 # Without this the API still runs: segmentation falls back to a geometric
 # prior, which is measurably worse at rejecting skin-coloured backgrounds but
 # is not a failure.
-ADD --checksum=sha256:8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4 \
-    https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx \
-    /srv/dermamap/models/face_detection_yunet_2023mar.onnx
+RUN mkdir -p /srv/dermamap/models \
+    && curl -fSL -o /srv/dermamap/models/face_detection_yunet_2023mar.onnx \
+       https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx \
+    && echo "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4  /srv/dermamap/models/face_detection_yunet_2023mar.onnx" | sha256sum -c -
 
 ENV DERMAMAP_ENV=production \
     DERMAMAP_ENABLE_IMAGE_ANALYSIS=true \
