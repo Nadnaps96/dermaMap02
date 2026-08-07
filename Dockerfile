@@ -9,7 +9,7 @@
 #   docker build -t dermamap .
 #   docker run -p 8000:8000 dermamap
 
-FROM node:20-slim AS web
+FROM node:22-slim AS web
 WORKDIR /build
 COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci

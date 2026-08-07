@@ -86,7 +86,7 @@ export const EMPTY_INTAKE: IntakeValue = {
 };
 
 function cadiTotal(answers: CadiAnswers): number {
-  return Object.values(answers).reduce((sum, value) => sum + value, 0);
+  return Object.values(answers).reduce<number>((sum, value) => sum + value, 0);
 }
 
 function cadiBand(total: number): { label: string; tone: string } {

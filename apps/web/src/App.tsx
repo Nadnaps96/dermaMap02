@@ -22,6 +22,7 @@ import { ImageWorkspace } from "./components/ImageWorkspace";
 import { ProgressPanel } from "./components/ProgressPanel";
 import { ImageInputError, readUpload } from "./lib/image";
 import type {
+  AnalysisResult,
   AnalysisState,
   CadiAnswers,
   ProgressReport,
@@ -191,7 +192,7 @@ export function App() {
     }
   };
 
-  const recordVisit = async (analysisResult: NonNullable<typeof result>) => {
+  const recordVisit = async (analysisResult: AnalysisResult) => {
     if (!patientId) return;
     const counts: Record<string, number> = {};
     for (const type of analysisResult.lesion_types) counts[type.lesion_class] = type.count;
