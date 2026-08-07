@@ -1,0 +1,51 @@
+"""Governed dataset-role and operation contracts."""
+
+from .index import (
+    SUPPORTED_ANNOTATION_SCOPES,
+    AdmittedTrainingManifest,
+    DatasetAssetRecord,
+    DatasetFingerprint,
+    DatasetIndexError,
+    GovernedDataset,
+    GovernedDatasetCatalog,
+    GovernedSample,
+    assets_to_jsonl,
+    canonical_manifest_bytes,
+    canonical_pixel_sha256,
+    ensure_checkpoint_target,
+    load_admitted_manifest,
+    load_governed_dataset,
+    load_protected_identities,
+    parse_assets_jsonl,
+)
+from .manifests import (
+    DataOperation,
+    DatasetManifest,
+    DatasetPolicyError,
+    DatasetRole,
+    assert_operation_allowed,
+)
+
+__all__ = [
+    "SUPPORTED_ANNOTATION_SCOPES",
+    "AdmittedTrainingManifest",
+    "DataOperation",
+    "DatasetAssetRecord",
+    "DatasetFingerprint",
+    "DatasetIndexError",
+    "DatasetManifest",
+    "DatasetPolicyError",
+    "DatasetRole",
+    "GovernedDataset",
+    "GovernedDatasetCatalog",
+    "GovernedSample",
+    "assert_operation_allowed",
+    "assets_to_jsonl",
+    "canonical_manifest_bytes",
+    "canonical_pixel_sha256",
+    "ensure_checkpoint_target",
+    "load_admitted_manifest",
+    "load_governed_dataset",
+    "load_protected_identities",
+    "parse_assets_jsonl",
+]

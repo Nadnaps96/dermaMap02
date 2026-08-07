@@ -1,0 +1,27 @@
+RUN /Users/siddhishsatapathy/Documents/dermamap-acne-fusion/.venv/bin/python -m dermamap_acnefusion.research_pilot.cli all --workspace /tmp/dm-pilot-smoke --archive-root data/archive --max-images 8 --epochs 1 --global-side-px 96 --tile-side-px 48 --max-tiles 8 --release-id research-pilot-smoke-v1 --package-root /tmp/dm-pilot-smoke/release-package
+{
+  "status": "prepared",
+  "train": 2,
+  "validation": 3,
+  "locked_test": 3
+}
+{
+  "status": "trained",
+  "weights_path": "/private/tmp/dm-pilot-smoke/outputs/checkpoint.pt",
+  "receipt_path": "/private/tmp/dm-pilot-smoke/outputs/training_receipt.json",
+  "training_state_path": "/private/tmp/dm-pilot-smoke/outputs/state.pt",
+  "metrics": {
+    "steps": 2,
+    "skipped_unsupervised_samples": 0,
+    "mean_total_loss": 3.9679737091064453,
+    "training_run_receipt_sha256": "f6e88dcc61bf2e27b66578f7ffef0d95320faf91f4fd2d8229e5e83ae06cc0f2"
+  },
+  "run_id": "research-pilot-17"
+}
+{
+  "status": "packaged",
+  "package_root": "/private/tmp/dm-pilot-smoke/release-package",
+  "release_id": "research-pilot-smoke-v1"
+}
+RUNTIME {"state": "engine_load_failed", "status_code": "checkpoint_supervision_mismatch", "message": "release capabilities require unsupervised checkpoint tasks: assessable_skin_roi, assessable_skin_roi_positive_and_negative_cells", "release_loaded": true, "analysis_enabled": false, "release_id": "research-pilot-smoke-v1", "receipt_sha256": "4f06d7d7411911e86c18cf9968517e74911b7233b3dd240dd5c5ec6b311cc25a", "requested_role": "research_evidence", "capabilities": {"lesion_localization": true, "lesion_state_classification": true, "active_acne_subtyping": true, "visible_attribute_estimation": false, "scar_region_mapping": false, "quality_abstention": true, "clinical_diagnosis": false, "treatment_recommendation": false, "metric_depth": false}, "approval_verified": true, "approval_verifier_id": "research-pilot-local-verifier", "approval_trust_root_id": "research-pilot-local-root", "clinical_accuracy_established": false, "physical_depth_supported": false, "treatment_recommendation_supported": false}
+ANALYSIS_DISABLED

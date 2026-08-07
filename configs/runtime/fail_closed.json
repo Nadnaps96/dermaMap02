@@ -1,0 +1,7 @@
+{
+  "schema_version": "dermamap.runtime-policy.v1",
+  "requested_role": "research_evidence",
+  "analysis_requested": false,
+  "max_image_bytes": 20971520,
+  "max_findings": 2000
+}

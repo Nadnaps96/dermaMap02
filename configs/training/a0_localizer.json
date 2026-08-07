@@ -1,0 +1,17 @@
+{
+  "schema_version": "dermamap.training-config.v1",
+  "run_id": "a0-localizer-not-started",
+  "status": "blocked_until_approved_gold_train_manifest",
+  "allowed_data_roles": ["train"],
+  "challenge_data_allowed": false,
+  "locked_test_allowed": false,
+  "implicit_background_from_partial_annotations": false,
+  "requires": [
+    "approved_rights_decision",
+    "patient_grouping",
+    "file_hash_manifest",
+    "ontology_fingerprint",
+    "annotation_schema_fingerprint",
+    "trusted_lesion_locations"
+  ]
+}

@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dermamap-acnefusion-cleanroom"
+version = "0.1.0"
+description = "Clean-room Indian acne localisation and evidence platform"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "numpy>=2.0,<3.0",
+  "pillow>=11.1,<13.0",
+  "pydantic>=2.10,<3.0",
+  "pydantic-settings>=2.7,<3.0",
+  "python-multipart>=0.0.20,<1.0",
+  "uvicorn[standard]>=0.35,<1.0",
+]
+
+[project.scripts]
+dermamap-evaluate = "dermamap_acnefusion.evaluation.cli:main"
+dermamap-train = "dermamap_acnefusion.training.cli:main"
+dermamap-research-pilot = "dermamap_acnefusion.research_pilot.cli:main"
+dermamap-validate-release = "dermamap_acnefusion.releases.cli:main"
+
+[project.optional-dependencies]
+model = [
+  "torch==2.13.0",
+  "torchvision==0.28.0",
+  # Face localisation. Pinned below 5.0 deliberately: OpenCV 5 removed the
+  # bundled cascades and CascadeClassifier, and the fallback path relies on
+  # neither, but the version boundary is where that behaviour changed.
+  "opencv-python-headless>=4.10,<5.0",
+]
+foundation = [
+  "safetensors==0.5.3",
+  "transformers==4.49.0",
+]
+dev = [
+  "httpx>=0.28,<1.0",
+  "pytest>=8.3,<10.0",
+  "pytest-cov>=6.0,<8.0",
+  "ruff>=0.9,<1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# This scratch diagnostic must set DERMAMAP_* environment variables before the
+# application package is imported, so its imports cannot sit at the top.
+"tools/debug_runtime_status.py" = ["E402"]

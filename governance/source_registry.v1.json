@@ -1,0 +1,280 @@
+{
+ "schema_version": "dermamap.source-registry.v1",
+ "updated_date": "2026-08-03",
+ "default_state": "quarantined",
+ "approval_rule": "A public download or open-source repository is not training approval. Every source needs a pinned revision, file manifest, legal-use decision, privacy and consent review, identity grouping, duplicate audit, annotation audit, and an explicit signed role decision.",
+ "sources": [
+  {
+   "source_id": "customer_archive_229_cases",
+   "source_kind": "customer_images",
+   "official_reference": "customer_delivery_receipt_required",
+   "declared_license": "not_established_in_clean_room",
+   "admission_state": "quarantined_pending_customer_authority",
+   "rights_review": "pending",
+   "privacy_consent_review": "pending",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "allowed_now": [
+    "receipt_and_hash_inventory_only"
+   ],
+   "required_before_training": [
+    "written_customer_authority",
+    "documented_subject_and_biometric_processing_basis",
+    "fresh_pixel_inventory",
+    "patient_grouping",
+    "duplicate_and_challenge_overlap_audit",
+    "fresh_split_before_annotation"
+   ]
+  },
+  {
+   "source_id": "whatsapp44_challenge_20260715",
+   "source_kind": "protected_customer_challenge",
+   "official_reference": "governance/protected_challenge_images.v1.json",
+   "declared_license": "challenge_use_only",
+   "admission_state": "protected_never_trainable",
+   "rights_review": "limited_to_challenge_use",
+   "privacy_consent_review": "not_established_for_training",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "allowed_now": [
+    "exact_identity_blocking"
+   ],
+   "required_before_evaluation": [
+    "model_and_operating_policy_frozen",
+    "hidden_independent_clinician_annotations",
+    "separate_evaluation_credentials"
+   ]
+  },
+  {
+   "source_id": "dermacon_in",
+   "source_kind": "external_dataset",
+   "official_reference": "https://papers.nips.cc/paper_files/paper/2025/file/a2c548b2ed3141400d86a235eaa6fad0-Paper-Datasets_and_Benchmarks_Track.pdf",
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "license_reference": "official NeurIPS paper, Availability and Licensing section",
+   "license_verified_on": "2026-07-24",
+   "admission_state": "quarantined_noncommercial_terms_not_suitable_for_customer_release",
+   "rights_review": "commercial permission required from the rights holder before customer-model training",
+   "privacy_consent_review": "pending",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "allowed_now": [
+    "metadata_and_annotation_scope_review",
+    "request_commercial_permission"
+   ],
+   "required_before_training": [
+    "exact_distribution_revision",
+    "written_commercial_training_and_model_distribution_permission",
+    "image_provenance_review",
+    "annotation_scope_map",
+    "identity_and_duplicate_audit"
+   ]
+  },
+  {
+   "source_id": "acne04",
+   "source_kind": "external_dataset",
+   "official_reference": "https://github.com/xpwu95/LDL",
+   "declared_license": "academic-use-only; contact author for other purposes",
+   "license_reference": "official repository README",
+   "license_verified_on": "2026-07-24",
+   "admission_state": "quarantined_academic_only_without_separate_permission",
+   "rights_review": "commercial permission required from the rights holder before customer-model training",
+   "privacy_consent_review": "pending",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "allowed_now": [
+    "metadata_and_annotation_scope_review",
+    "request_commercial_permission"
+   ],
+   "required_before_training": [
+    "written_commercial_training_and_model_distribution_permission",
+    "pinned_file_manifest",
+    "patient_grouping",
+    "duplicate_audit",
+    "annotation_quality_audit"
+   ]
+  },
+  {
+   "source_id": "acnescu",
+   "source_kind": "external_dataset",
+   "official_reference": "https://github.com/pingguokiller/acnedetection",
+   "declared_license": "non-commercial-use-only; commercial use prohibited without author permission",
+   "license_reference": "official repository README; repository code license does not override dataset terms",
+   "license_verified_on": "2026-07-24",
+   "admission_state": "quarantined_noncommercial_without_separate_permission",
+   "rights_review": "commercial permission required from the rights holder before customer-model training",
+   "privacy_consent_review": "pending",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "allowed_now": [
+    "metadata_and_annotation_scope_review",
+    "request_commercial_permission"
+   ],
+   "required_before_training": [
+    "written_commercial_training_and_model_distribution_permission",
+    "pinned_file_manifest",
+    "patient_grouping",
+    "duplicate_audit",
+    "class_definition_reconciliation"
+   ]
+  },
+  {
+   "source_id": "roboflow_indian_skin_issue_detection",
+   "source_kind": "external_dataset",
+   "official_reference": "https://universe.roboflow.com/indian-skin-issue-detection/skin-analysis-wwwdf-c8o1c",
+   "declared_license": "unverified_in_clean_room",
+   "admission_state": "quarantined_not_downloaded",
+   "rights_review": "pending",
+   "privacy_consent_review": "pending",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "allowed_now": [
+    "primary_source_and_provenance_review"
+   ],
+   "required_before_training": [
+    "source_image_ownership_audit",
+    "consent_and_personality_rights_review",
+    "patient_identity_and_duplicate_audit",
+    "representative_annotation_reaudit"
+   ]
+  },
+  {
+   "source_id": "fitzpatrick17k",
+   "source_kind": "external_dataset",
+   "official_reference": "https://github.com/mattgroh/fitzpatrick17k",
+   "declared_license": "CC-BY-NC-SA-3.0 with original images sourced from third-party atlases",
+   "license_reference": "official repository README",
+   "license_verified_on": "2026-07-24",
+   "admission_state": "quarantined_noncommercial_and_source-image-rights_pending",
+   "rights_review": "not suitable for commercial customer-model training without separate rights clearance",
+   "privacy_consent_review": "pending",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "allowed_now": [
+    "metadata_and_provenance_review",
+    "request_commercial_permission"
+   ],
+   "required_before_training": [
+    "written_commercial_training_and_model_distribution_permission",
+    "source_image_provenance_review",
+    "identity_and_duplicate_audit",
+    "label_and_tone_quality_audit"
+   ]
+  },
+  {
+   "source_id": "dinov2_foundation",
+   "source_kind": "external_model",
+   "official_reference": "https://github.com/facebookresearch/dinov2",
+   "declared_license": "Apache-2.0 for standard DINOv2 code and model weights",
+   "license_reference": "official repository License section; specialty variants require separate review",
+   "license_verified_on": "2026-07-24",
+   "admission_state": "pinned_locally_pending_signed_admission_decision",
+   "rights_review": "standard DINOv2 terms appear commercially compatible; exact artifact pinned and hash-verified; signed admission decision still pending",
+   "privacy_consent_review": "not_applicable_to_weight_receipt",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "allowed_now": [
+    "local_hash_verified_load_for_architecture_ablation",
+    "feature_extraction_on_admitted_training_cases_only"
+   ],
+   "required_before_training": [
+    "signed_code_and_weight_license_decision",
+    "dependency_security_review",
+    "ablation_versus_owned_encoder_recorded"
+   ],
+   "pinned_artifact": {
+    "artifact": "dinov2_vitb14_pretrain.pth",
+    "official_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "size_bytes": 346378731,
+    "parameter_count": 86580480,
+    "architecture": "vit_base_patch14_no_registers",
+    "retrieved_on": "2026-07-26",
+    "storage": "governed store only; never inside the repository",
+    "runtime_downloads_allowed": false
+   },
+   "prohibited": [
+    "any_use_on_protected_challenge_or_locked_test_before_freeze",
+    "runtime_download_of_weights"
+   ]
+  },
+  {
+   "source_id": "sam2_annotation_assistant",
+   "source_kind": "external_model",
+   "official_reference": "https://github.com/facebookresearch/sam2",
+   "declared_license": "Apache-2.0 for SAM 2 code and model checkpoints",
+   "license_reference": "official repository License section",
+   "license_verified_on": "2026-07-24",
+   "admission_state": "quarantined_not_downloaded",
+   "rights_review": "terms appear commercially compatible; exact artifact receipt still pending",
+   "privacy_consent_review": "not_applicable_to_weight_receipt",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "allowed_now": [
+    "select_standard_checkpoint",
+    "create_official_hash_and_license_receipt"
+   ],
+   "required_before_use": [
+    "exact_checkpoint_selected",
+    "official_url_and_sha256_receipt",
+    "code_and_weight_license_decision",
+    "annotation_assistance_only_role_enforced"
+   ]
+  },
+  {
+   "source_id": "dermatology_vlm",
+   "source_kind": "external_model",
+   "official_reference": "not_selected",
+   "declared_license": "unknown",
+   "admission_state": "quarantined_no_candidate_selected",
+   "rights_review": "pending",
+   "privacy_consent_review": "pending_for_any_remote_processing",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "allowed_now": [
+    "candidate_and_evidence_review"
+   ],
+   "required_before_use": [
+    "specific_model_and_provider_selected",
+    "data_processing_and_retention_decision",
+    "exact_version_and_terms_receipt",
+    "teacher_only_role_and_no_ground_truth_claim_enforced"
+   ]
+  },
+  {
+   "source_id": "opencv_zoo_yunet_2023mar",
+   "source_kind": "external_model",
+   "official_reference": "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet",
+   "declared_license": "Apache-2.0",
+   "license_reference": "OpenCV Zoo repository LICENSE; model contributed by Shiqi Yu and Wei Wu",
+   "license_verified_on": "2026-08-03",
+   "admission_state": "admitted_for_inference_preprocessing_only",
+   "rights_review": "Apache-2.0 permits commercial use and redistribution; artifact pinned and hash-verified at load",
+   "privacy_consent_review": "not_applicable_to_weight_receipt; the model is not trained on and never sees admitted patient data beyond the request being served",
+   "production_training_approved": false,
+   "research_training_approved": false,
+   "purpose": "Locates the face so skin segmentation can reject skin-coloured background. Chrominance segmentation alone admitted painted walls, cardboard, clothing and hair, which contributed up to eighty false lesions on a single clinic capture.",
+   "allowed_now": [
+    "hash_verified_load_for_face_localisation_during_inference",
+    "face_localisation_on_any_image_submitted_for_analysis"
+   ],
+   "prohibited": [
+    "use_as_a_clinical_classifier",
+    "training_or_fine_tuning_on_admitted_patient_data",
+    "runtime_download_of_weights"
+   ],
+   "pinned_artifact": {
+    "artifact": "face_detection_yunet_2023mar.onnx",
+    "official_url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "size_bytes": 232589,
+    "architecture": "yunet_2023mar",
+    "retrieved_on": "2026-08-03",
+    "storage": "governed store or container image build; never inside the repository",
+    "runtime_downloads_allowed": false,
+    "fetched_at_container_build": true
+   },
+   "failure_behaviour": "absent, unreadable or hash-mismatched weights disable face localisation; segmentation falls back to a geometric prior and analysis continues",
+   "measured_coverage": "85 of 85 non-locked images of the clinic batch, 0.094 s per image; a Haar cascade alternative reached 66 of 85"
+  }
+ ]
+}

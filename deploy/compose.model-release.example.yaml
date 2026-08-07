@@ -1,0 +1,13 @@
+services:
+  api:
+    build:
+      args:
+        DERMAMAP_INSTALL_MODEL_RUNTIME: "true"
+    environment:
+      DERMAMAP_APPROVED_MODEL_PACKAGE: /run/dermamap-release
+      DERMAMAP_ENABLE_ANALYSIS: "true"
+    volumes:
+      - type: bind
+        source: ${DERMAMAP_RELEASE_HOST_PATH}
+        target: /run/dermamap-release
+        read_only: true

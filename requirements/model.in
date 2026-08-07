@@ -1,0 +1,8 @@
+-r runtime.in
+
+torch==2.13.0
+torchvision==0.28.0
+# Face localisation (see src/dermamap_acnefusion/analysis/face_detection.py).
+# Pinned below 5.0: OpenCV 5 removed CascadeClassifier and the bundled
+# cascades, and changed the face-detector API surface.
+opencv-python-headless>=4.10,<5.0

@@ -1,0 +1,32 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+      args:
+        DERMAMAP_INSTALL_MODEL_RUNTIME: ${DERMAMAP_INSTALL_MODEL_RUNTIME:-false}
+    environment:
+      DERMAMAP_ENV: production
+      DERMAMAP_APPROVED_MODEL_PACKAGE: ${DERMAMAP_APPROVED_MODEL_PACKAGE:-}
+      DERMAMAP_ENABLE_ANALYSIS: ${DERMAMAP_ENABLE_ANALYSIS:-false}
+      DERMAMAP_RUNTIME_ROLE: ${DERMAMAP_RUNTIME_ROLE:-research_evidence}
+      DERMAMAP_MAX_UPLOAD_BYTES: ${DERMAMAP_MAX_UPLOAD_BYTES:-20971520}
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:size=32m,noexec,nosuid
+      - /var/run:size=4m,noexec,nosuid
+    restart: unless-stopped

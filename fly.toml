@@ -1,0 +1,64 @@
+# Fly.io deployment for the DermaMap evidence app.
+#
+# Region defaults to Mumbai (bom): the uploads are Indian patient photographs,
+# so keeping processing in-country is the sensible default. Change only with a
+# deliberate data-residency decision.
+#
+#   fly launch --no-deploy --copy-config --name <your-app-name>
+#   fly secrets set BASIC_AUTH_USER=doctor BASIC_AUTH_PASSWORD='<strong-password>'
+#   fly deploy
+#
+# Fly terminates TLS, so the app is reachable only over HTTPS.
+
+app = "dermamap-evidence"
+primary_region = "bom"
+
+[build]
+  # Single container: API + built frontend on one origin.
+  dockerfile = "deploy/allinone.Dockerfile"
+
+[env]
+  DERMAMAP_ENV = "production"
+  DERMAMAP_ENABLE_IMAGE_ANALYSIS = "true"
+  # The governed-release path stays off: no approved trained release exists.
+  DERMAMAP_ENABLE_ANALYSIS = "false"
+  DERMAMAP_MAX_UPLOAD_BYTES = "20971520"
+  # Patient records are OFF by default. Enabling the store means holding
+  # identifiers under DPDP obligations, so it is a deliberate decision:
+  #   fly volumes create clinic --size 1 --region bom
+  # then uncomment the mount below and this variable.
+  # DERMAMAP_CLINIC_STORE_PATH = "/data/clinic"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  # Zero is acceptable for a demo and costs nothing while idle; the first
+  # request after a suspend takes a few seconds to wake.
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 12
+    soft_limit = 8
+
+[[vm]]
+  # PyTorch tensor work on a full-resolution photograph needs headroom; 512 MB
+  # will be killed mid-request.
+  size = "shared-cpu-1x"
+  memory = "2gb"
+
+# [mounts]
+#   source = "clinic"
+#   destination = "/data"
+
+[checks]
+  [checks.health]
+    type = "http"
+    port = 8000
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"

@@ -1,0 +1,56 @@
+{
+  "schema_version": "dermamap.clean-room-policy.v1",
+  "policy_status": "active",
+  "effective_date": "2026-07-24",
+  "project_id": "dermamap-acne-fusion-cleanroom-v1",
+  "default_decision": "deny",
+  "repository_rules": {
+    "pixels_permitted": false,
+    "model_weights_permitted": false,
+    "symlinks_permitted": false,
+    "parent_path_references_permitted": false,
+    "legacy_runtime_or_training_imports_permitted": false,
+    "generated_labels_from_legacy_models_permitted": false,
+    "unapproved_external_derivatives_permitted": false
+  },
+  "challenge_policy": {
+    "sentinel": "governance/protected_challenge_images.v1.json",
+    "trusted_fact": "All 44 images contain acne at image level.",
+    "trusted_lesion_level_ground_truth": false,
+    "allowed_operations": [
+      "exact_identity_blocking",
+      "future_label_free_inference_after_model_and_operating_policy_freeze",
+      "future_hidden_independent_clinician_annotation",
+      "future_scoring_after_model_freeze_against_hidden_adjudicated_truth"
+    ],
+    "prohibited_operations": [
+      "supervised_training",
+      "self_supervised_training",
+      "pseudo_label_training",
+      "distillation",
+      "hard_negative_mining",
+      "synthetic_reference_generation",
+      "architecture_selection",
+      "model_selection",
+      "prompt_selection",
+      "threshold_selection",
+      "calibration",
+      "early_stopping"
+    ]
+  },
+  "clinical_claims": {
+    "current_accuracy": "unknown",
+    "clinical_validation_complete": false,
+    "diagnosis_permitted": false,
+    "treatment_recommendation_permitted": false,
+    "physical_depth_mm_from_single_rgb_permitted": false
+  },
+  "release_requirements": [
+    "all_data_sources_have_approved_signed_receipts",
+    "all_model_parents_have_pinned_source_and_hash_receipts",
+    "patient_grouped_splits_are_frozen_before_training",
+    "no_protected_or_locked_test_identity_reaches_development",
+    "model_and_operating_policy_are_frozen_before_hidden_test_access",
+    "software_validation_is_not_reported_as_clinical_accuracy"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "dermamap.clean-room-seed-allowlist.v1",
+  "policy": "Only the exact source bytes below were reviewed as reusable specifications or tests. The allowlist does not approve any image, annotation, checkpoint, report, metric, threshold, calibration value, or model output.",
+  "seeds": [
+    {
+      "seed_id": "clinical_ontology",
+      "source_sha256": "caa168bb182165f9cb03b313bb965862095503017b1bf1892efdbccec772feeb",
+      "kind": "specification_code"
+    },
+    {
+      "seed_id": "annotation_contract_v2",
+      "source_sha256": "4ab65598ead3d937866ff4190db5ba79acf1af4df9145b121278c5406308a4c5",
+      "kind": "specification_code"
+    },
+    {
+      "seed_id": "canonical_image_contract",
+      "source_sha256": "9b2c678ee8b805bb8e12d13b3abc02a68b619e722f298b4d692db3ae7279e215",
+      "kind": "specification_code"
+    },
+    {
+      "seed_id": "clinical_ontology_tests",
+      "source_sha256": "4bc67fd1bb744287fb89b5712e6ce6e02d3804ea0797e724ca9a82d663a0a861",
+      "kind": "specification_test"
+    },
+    {
+      "seed_id": "annotation_contract_v2_tests",
+      "source_sha256": "f7f6a58e84666338e7979ebe255371097c342de362e54e59ab362fc850083784",
+      "kind": "specification_test"
+    },
+    {
+      "seed_id": "canonical_image_contract_tests",
+      "source_sha256": "2c618f9854fee90ae6a1cf59a20d5d063359ebec57b0e05b2a4ea3eaa82a3f47",
+      "kind": "specification_test"
+    },
+    {
+      "seed_id": "annotation_manual_v2",
+      "source_sha256": "9209601362ef03fc1a17e596c562532a7d55967692340b27cb6fb2d0505fd3b0",
+      "kind": "draft_human_annotation_manual"
+    }
+  ]
+}

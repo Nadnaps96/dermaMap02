@@ -1,0 +1,32 @@
+.DS_Store
+.env
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+htmlcov/
+.coverage
+
+# Data and model artifacts are admitted only through governed manifests.
+# Everything under /data is excluded except its README: patient archives get
+# dropped here by hand, and an allow-list is the only safe default when the
+# thing being excluded is identifiable faces.
+/data/*
+!/data/README.md
+/artifacts/*
+!/artifacts/README.md
+/checkpoints/
+/models/
+*.ckpt
+*.onnx
+*.pt
+*.pth
+*.safetensors
+
+# Local web artifacts.
+apps/web/node_modules/
+apps/web/dist/

@@ -1,0 +1,24 @@
+{
+  "schema_version": "dermamap.hybrid-config.v1",
+  "model_id": "india-acnefusion-h1-untrained",
+  "status": "architecture_only",
+  "tile_side_px": 512,
+  "tile_overlap_px": 160,
+  "native_strides": [4, 8, 16],
+  "global_encoder": {
+    "adapter": "not_selected",
+    "checkpoint_sha256": null,
+    "runtime_downloads_allowed": false
+  },
+  "heads": [
+    "assessable_skin_roi",
+    "proposal",
+    "finding_state",
+    "conditional_subtype",
+    "visible_attributes",
+    "sequela_regions",
+    "raw_uncertainty"
+  ],
+  "metric_depth_head": false,
+  "physical_depth_mm": null
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "dermamap.frozen-evaluation-config.v1",
+  "status": "not_ready",
+  "requires_frozen": [
+    "weights",
+    "preprocessing",
+    "postprocessing",
+    "thresholds",
+    "calibration",
+    "prompts",
+    "ontology",
+    "source_manifests"
+  ],
+  "dependency_receipts": {},
+  "ontology_version": "dermamap-indian-acne-visible-evidence.1",
+  "ontology_fingerprint": "e659d2f1fde6d87cb5dfcdfe45719b078cfba49e43933cb2018137ff602444a5",
+  "primary_localization_measure": "froc_sensitivity_at_fixed_fp_per_image",
+  "froc_selection_rule": "maximum_observed_sensitivity_under_fp_cap",
+  "fp_per_image_operating_points": [0.5, 1.0, 2.0],
+  "localization_iou_threshold": 0.3,
+  "operating_score_threshold": null,
+  "localization_target_states": [
+    "active_acne",
+    "resolving_lesion"
+  ],
+  "count_target_states": [
+    "active_acne"
+  ],
+  "calibration_bin_edges": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "risk_coverage_points": [0.25, 0.5, 0.75, 1.0],
+  "subgroup_fields": [
+    "device_group",
+    "lighting",
+    "skin_tone_bin",
+    "view"
+  ],
+  "minimum_subgroup_images": 30,
+  "bootstrap": {
+    "unit": "patient",
+    "resamples": 2000,
+    "confidence_level": 0.95,
+    "seed": 20260724
+  },
+  "grading": {
+    "primary_measure": "within_one_iga_agreement_patient_level",
+    "acceptance_within_one_agreement_minimum": 0.85,
+    "acceptance_applies_to": "bootstrap_point_estimate",
+    "grade_count": 5,
+    "report_quadratic_weighted_kappa": true,
+    "report_exact_agreement": true,
+    "report_confusion_matrix": true,
+    "report_inter_rater_kappa_ceiling": true,
+    "tone_band_field": "skin_tone_bin",
+    "minimum_subgroup_cases": 10
+  },
+  "physical_depth_mm": null
+}
